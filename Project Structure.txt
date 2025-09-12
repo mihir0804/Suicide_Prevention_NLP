@@ -1,0 +1,39 @@
+suvidha-review-dashboard/
+├── README.md
+├── package.json
+├── tsconfig.json
+├── next.config.js
+├── tailwind.config.js
+├── postcss.config.js
+├── .gitignore
+├── public/
+│   └── favicon.ico
+├── src/
+│   ├── pages/
+│   │   ├── _app.tsx
+│   │   ├── _document.tsx
+│   │   └── dashboard.tsx
+│   ├── components/
+│   │   ├── dashboard/
+│   │   │   ├── KpiCard.tsx
+│   │   │   ├── RiskChart.tsx
+│   │   │   ├── ReviewQueueTable.tsx
+│   │   │   ├── FairnessWidget.tsx
+│   │   │   ├── AuditLogWidget.tsx
+│   │   │   ├── QuickActionsWidget.tsx
+│   │   │   └── CaseDetailSlideOver.tsx
+│   │   └── ui/
+│   │       ├── button.tsx
+│   │       ├── card.tsx
+│   │       ├── input.tsx
+│   │       ├── avatar.tsx
+│   │       └── dialog.tsx
+│   ├── hooks/
+│   │   └── useApi.ts
+│   ├── types/
+│   │   └── index.ts
+│   └── lib/
+│       └── utils.ts
+└── src/
+    └── styles/
+        └── globals.css

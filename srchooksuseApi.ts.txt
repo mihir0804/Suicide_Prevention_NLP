@@ -1,0 +1,40 @@
+import { useEffect, useState } from 'react';
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || '';
+
+type FetchState<T> = {
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+};
+
+export function useApi<T>(endpoint: string): FetchState<T> {
+  const [state, setState] = useState<FetchState<T>>({
+    data: null,
+    loading: true,
+    error: null,
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function fetchData() {
+      try {
+        const res = await fetch(`${API_URL}${endpoint}`);
+        if (!res.ok) throw new Error('Network response was not ok');
+        const data = await res.json();
+        if (isMounted) setState({ data, loading: false, error: null });
+      } catch (err) {
+        if (isMounted) setState({ data: null, loading: false, error: err as Error });
+      }
+    }
+
+    fetchData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [endpoint]);
+
+  return state;
+}

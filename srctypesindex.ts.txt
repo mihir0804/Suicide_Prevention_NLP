@@ -1,0 +1,44 @@
+export interface KpiData {
+  open_cases: number;
+  high_critical: number;
+  avg_review_minutes: number;
+  recent_audits: AuditLog[];
+}
+
+export interface AuditLog {
+  audit_id: string;
+  event: string;
+  created_at: string;
+}
+
+export interface TimeSeriesPoint {
+  date: string;
+  high: number;
+  medium: number;
+  low: number;
+}
+
+export interface QueueItem {
+  queue_id: string;
+  score: number;
+  label: 'LOW' | 'MEDIUM' | 'HIGH';
+  scrubbed_text: string;
+  created_at: string;
+}
+
+export interface FairnessData {
+  language: string;
+  disparity: number;
+}
+
+export interface CaseDetail {
+  queue_id: string;
+  model_version: string;
+  score: number;
+  confidence: number;
+  language: string;
+  scrubbed_text: string;
+  explanation: {
+    reasons: Array<{ token: string; weight: number }>;
+  };
+}
